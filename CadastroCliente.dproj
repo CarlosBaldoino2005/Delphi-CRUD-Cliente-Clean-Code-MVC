@@ -1,0 +1,69 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{7E6F6218-6FE6-46D5-AAC7-2CDB03656C90}</ProjectGuid>
+    <ProjectVersion>18.4</ProjectVersion>
+    <FrameworkType>VCL</FrameworkType>
+    <MainSource>CadastroCliente.dpr</MainSource>
+    <Base>True</Base>
+    <Config Condition="'$(Config)'==''">Debug</Config>
+    <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    <TargetedPlatforms>1</TargetedPlatforms>
+    <AppType>Application</AppType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Base)'!=''">
+    <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;FireDAC;$(DCC_Namespace)</DCC_Namespace>
+    <DCC_UsePackage>vcl;rtl;dbrtl;bindengine;bindcomp;inet;FireDAC;FireDACVCL;FireDACCommon;FireDACCommonDriver;FireDACFBDriver;$(DCC_UsePackage)</DCC_UsePackage>
+    <DCC_UnitSearchPath>src;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+    <VerInfo_MajorVer>1</VerInfo_MajorVer>
+    <VerInfo_MinorVer>0</VerInfo_MinorVer>
+    <VerInfo_Keys>CompanyName=;FileDescription=Cadastro de Clientes;FileVersion=1.0.0.0;InternalName=CadastroCliente;LegalCopyright=;OriginalFilename=CadastroCliente.exe;ProductName=Cadastro de Clientes;ProductVersion=1.0</VerInfo_Keys>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Debug'">
+    <Debug>true</Debug>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Release'">
+    <Debug>false</Debug>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <DelphiCompile Include="$(MainSource)">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="src\Model\CadastroCliente.Model.Configuracao.pas"/>
+    <DCCReference Include="src\Model\CadastroCliente.Model.Cliente.pas"/>
+    <DCCReference Include="src\Model\CadastroCliente.Model.Cep.pas"/>
+    <DCCReference Include="src\Database\CadastroCliente.Service.Configuracao.pas"/>
+    <DCCReference Include="src\Tool\CadastroCliente.Service.Log.pas"/>
+    <DCCReference Include="src\Database\CadastroCliente.Service.Conexao.pas"/>
+    <DCCReference Include="src\Database\CadastroCliente.Service.AtualizacaoBanco.pas"/>
+    <DCCReference Include="src\Service\CadastroCliente.Service.CepApi.pas"/>
+    <DCCReference Include="src\Service\CadastroCliente.Service.Localidade.pas"/>
+    <DCCReference Include="src\Controller\CadastroCliente.Controller.Cep.pas"/>
+    <DCCReference Include="src\Controller\CadastroCliente.Controller.Cliente.pas"/>
+    <DCCReference Include="src\View\CadastroCliente.View.MainForm.pas">
+      <Form>FrmCadastroCliente</Form>
+    </DCCReference>
+    <DCCReference Include="src\View\CadastroCliente.View.TelefonesForm.pas">
+      <Form>FrmTelefonesCliente</Form>
+    </DCCReference>
+    <DCCReference Include="src\View\CadastroCliente.View.EnderecosForm.pas">
+      <Form>FrmEnderecosCliente</Form>
+    </DCCReference>
+    <DCCReference Include="src\View\CadastroCliente.View.ManutencaoClienteForm.pas">
+      <Form>FrmManutencaoCliente</Form>
+    </DCCReference>
+    <DCCReference Include="src\View\CadastroCliente.View.PesquisaCepForm.pas">
+      <Form>FrmPesquisaCep</Form>
+    </DCCReference>
+    <BuildConfiguration Include="Debug">
+      <Key>Cfg_1</Key>
+      <CfgParent>Base</CfgParent>
+    </BuildConfiguration>
+    <BuildConfiguration Include="Release">
+      <Key>Cfg_2</Key>
+      <CfgParent>Base</CfgParent>
+    </BuildConfiguration>
+  </ItemGroup>
+  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+</Project>

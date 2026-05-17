@@ -1,0 +1,14 @@
+*.dcu
+*.exe
+*.identcache
+*.local
+*.map
+*.res
+*.stat
+*.log
+__history/
+Win32/
+Win64/
+dados/
+logs/
+CadastroCliente.ini
